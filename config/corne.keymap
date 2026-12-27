@@ -294,6 +294,13 @@
     };
 
     behaviors {
+        wheel_key_press: wheel_key_press {
+            compatible = "zmk,behavior-sensor-rotate-var";
+            #sensor-binding-cells = <2>;
+            bindings = <&kp>, <&kp>;
+            tap-ms = <20>;
+        };
+
         ht0: mo_to {
             compatible = "zmk,behavior-hold-tap";
             label = "MOMENTARY LAYER_TO LAYER";
@@ -583,7 +590,7 @@
             //                   | SHFT | BKSP | CTRL |   | CTRL | ENT | GUI |
 
             label = "BASE";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &key_repeat  &mt LA(P) SLASH  &mt LG(E) C      &mt LC(F) L            &mt LC(A) M     &kp K             &kp Z        &mt LC(A) F         &ht5 MCLK U          &kp Q        &mt EXCLAMATION SQT  &brackets
 &gresc       &mt LGUI I       &mt LALT S       &mt LCTRL R            &mt LSHFT T     &ht5 MCLK G       &kp P        &mt LSHFT N         &mt LCTRL E          &mt LALT A   &mt LGUI O           &kp SEMI
@@ -594,7 +601,7 @@
 
         MAC_layer {
             label = "MAC BASE";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &trans  &kp SLASH  &kp C            &mt LG(F) L  &mt LG(A) M  &trans    &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans     &trans           &trans       &trans       &trans    &trans  &trans  &trans  &trans  &trans  &trans
@@ -605,7 +612,7 @@
 
         SMART_ARROW_L {
             label = "ARW_L";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &trans  &kt LGUI  &kt LALT  &kt LCTRL  &kt LSHFT  &trans           &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &kp LEFT  &kp DOWN  &kp UP     &kp RIGHT  &kp PAGE_UP      &trans  &trans  &trans  &trans  &trans  &trans
@@ -616,7 +623,7 @@
 
         SMART_NUMPAD_L {
             label = "NUM_L";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &trans            &brackets       &kp N7  &kp N8           &kp N9  &kp PLUS     &trans  &trans  &trans        &trans  &trans  &trans
 &mt COMMA ESCAPE  &kp SLASH       &kp N4  &kp N5           &kp N6  &kp MINUS    &trans  &trans  &trans        &trans  &trans  &trans
@@ -627,7 +634,7 @@
 
         BASE_COPY {
             label = "BASE_cp";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &trans  &mt LA(P) SLASH  &kp C         &kp L        &mt LC(A) M  &kp K     &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &mt LGUI I       &mt LALT S    &mt LCTRL R  &mt LSHFT T  &kp G     &trans  &trans  &trans  &trans  &trans  &trans
@@ -638,7 +645,7 @@
 
         SMART_ARROW_R {
             label = "ARW_R";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans    &trans  &kt LSHIFT  &kt LCTRL  &kt LALT  &kt LGUI   &trans
 &trans  &trans  &trans  &trans  &trans  &trans    &trans  &kp LEFT    &kp DOWN   &kp UP    &kp RIGHT  &kp ESCAPE
@@ -649,7 +656,7 @@
 
         SMART_NUMPAD_R {
             label = "NUM_R";
-            sensor-bindings = <&inc_dec_kp PG_DN PG_UP>;
+            sensor-bindings = <&wheel_key_press PG_DN PG_UP>;
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans    &kp PLUS   &kp N7  &kp N8           &kp N9  &brackets       &trans
 &trans  &trans  &trans  &trans  &trans  &trans    &kp MINUS  &kp N4  &kp N5           &kp N6  &kp SLASH       &mt COMMA ESCAPE
@@ -660,7 +667,7 @@
 
         MOUSE {
             label = "MOUSE";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &none   &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &none            &none      &kt LSHIFT      &kt LCTRL       &kt LALT      &kt LGUI         &none
 &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &kp LG(LS(D))    &none      &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &kp ESCAPE
@@ -678,12 +685,12 @@
             >;
 
             label = "SHORTCUT";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
         };
 
         FUNCTION_KEYS {
             label = "FUNC";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &bt BT_SEL 0   &kp F2          &kp F3            &kp F4             &kp F5           &kp F8           &to CHECK        &kp F7          &kp F8          &kp F9        &kp F12          &lu SETT RGB_COLOR_HSB_VAL(116,100,79)
 &kp LG(LS(D))  &mod_gui_dance  &mod_alt_dance    &mod_ctrl_dance    &mod_shft_dance  &kp LC(LS(U))    &rgb_ug RGB_TOG  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &to BOOT
@@ -694,7 +701,7 @@
 
         NUM_PAD_LEFT {
             label = "NUML";
-            sensor-bindings = <&inc_dec_kp PG_DN PG_UP>;
+            sensor-bindings = <&wheel_key_press PG_DN PG_UP>;
             bindings = <
 &kt LEFT_PARENTHESIS   &brackets       &kp N7       &kp N8        &kp N9             &kp PLUS          &kp PAGE_UP    &kp HOME   &none      &kp END  &none      &none
 &kp ESCAPE             &mt LGUI SLASH  &mt LALT N4  &mt LCTRL N5  &mt LEFT_SHIFT N6  &kp MINUS         &kp PAGE_DOWN  &kp LEFT   &kp DOWN   &kp UP   &kp RIGHT  &none
@@ -705,7 +712,7 @@
 
         NUM_PAD_RIGHT {
             label = "NUMR";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &none  &none  &kp HOME  &kp UP     &kp END        &kp PAGE_UP      &kp PLUS        &kp N7     &kp N8  &kp N9  &brackets     &kp LEFT_PARENTHESIS
 &none  &none  &kp LEFT  &kp DOWN   &kp RIGHT      &kp PAGE_DOWN    &kp MINUS       &kp N4     &kp N5  &kp N6  &kp SLASH     &none
@@ -722,7 +729,7 @@
             //                    | GUI |     | SPC |   | ENT |     | ALT |
 
             label = "SETTINGS";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &soft_off   &none         &none         &none              &out OUT_TOG      &ext_power EP_TOG    &rgb_ug RGB_SAD  &rgb_ug RGB_SAI                  &rgb_ug RGB_HUD                  &rgb_ug RGB_HUI                    &rgb_ug RGB_COLOR_HSB(0,0,100)     &rgb_ug RGB_COLOR_HSB(0,95,49)
 &bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2       &bt BT_SEL 3      &bt BT_SEL 4         &rgb_ug RGB_EFF  &rgb_ug RGB_TOG                  &rgb_ug RGB_BRD                  &rgb_ug RGB_BRI                    &none                              &rgb_ug RGB_SPI
@@ -739,7 +746,7 @@
             //                    | GUI |     | SPC |   | ENT |     | ALT |
 
             label = "SYMBOLS";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &kp TAB    &none     &none   &kp TILDE   &kp LC(POUND)  &none        &none      &none     &none      &kp LBRC  &kp RBRC  &kp BSPC
 &kp LCTRL  &kp EXCL  &kp AT  &kp DOLLAR  &kp POUND      &kp PRCNT    &kp CARET  &kp AMPS  &kp ASTRK  &kp LPAR  &kp RPAR  &kp GRAVE
@@ -750,7 +757,7 @@
 
         NAVIGATION_LAYER_WIN {
             label = "NAVIGATION";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &kp RG(F)  &kp RG(NUMBER_1)  &kp RG(NUMBER_2)  &kp RG(NUMBER_3)  &kp RG(NUMBER_4)  &kp RG(N5)    &none  &kp F7  &kp F8  &kp F9  &kp F12  &none
 &kp RG(G)  &kp RG(NUMBER_6)  &kp RG(N7)        &kp RG(N8)        &kp RG(N9)        &kp RG(N0)    &none  &kp F4  &kp F5  &kp F6  &kp F11  &none
@@ -761,7 +768,7 @@
 
         CHECKLIST {
             label = "SER CHECK";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &none     &none  &none  &none  &none  &none    &none  &none  &none     &none   &none  &none
 &none     &none  &none  &none  &none  &none    &none  &kp N  &kp DOWN  &kp UP  &none  &none
@@ -772,7 +779,7 @@
 
         bootloader_layer {
             label = "flash mode";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &none  &none  &none  &none        &none   &none    &none  &none   &none        &none  &none  &none
 &none  &none  &none  &bootloader  &flash  &none    &none  &flash  &bootloader  &none  &none  &none
@@ -783,7 +790,7 @@
 
         Typing {
             label = "typing";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &none     &kp SLASH  &kp C            &kp L                  &kp M      &kp K        &kp Z        &kp F               &kp U           &kp Q  &mt EXCLAMATION SQT  &brackets
 &gresc    &kp I      &kp S            &kp R                  &kp T      &kp G        &kp P        &kp N               &kp E           &kp A  &kp O                &kp SEMI
@@ -794,7 +801,7 @@
 
         R_on_L_layer {
             label = "R on L";
-            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&wheel_key_press C_VOLUME_DOWN C_VOLUME_UP>;
             bindings = <
 &none  &none  &kp Q  &kp U  &kp F  &kp Z    &none  &none  &none  &none  &none  &none
 &none  &kp O  &kp A  &kp E  &kp N  &kp P    &none  &none  &none  &none  &none  &none
